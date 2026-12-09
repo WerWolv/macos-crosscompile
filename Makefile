@@ -1,11 +1,9 @@
-DELETE_SDK ?= 1
-
 default:
 	echo "No default target"
 
 .PHONY: crosscompile_img
 crosscompile_img:
-	docker buildx build crosscompile --progress plain -t crosscompile --build-arg "JOBS=$(JOBS)" --build-arg "DELETE_SDK=$(DELETE_SDK)"
+	docker buildx build crosscompile --progress plain -t crosscompile --build-arg "JOBS=$(JOBS)"
 
 .PHONY: imhex_img
 imhex_img:
